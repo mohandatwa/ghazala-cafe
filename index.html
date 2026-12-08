@@ -320,6 +320,8 @@
   </section>
 
   <!-- ==================== 3. STICKY SEARCH & CATEGORY FILTER BAR ==================== -->
+  <!-- Sticky-scope wrapper: keeps the filter bar stuck over the menu only, never over the footer -->
+  <div class="flex-1 flex flex-col w-full">
   <section id="menu" class="sticky top-[62px] z-30 bg-obsidian/95 border-y border-gold/15 py-3 shadow-[0_8px_20px_rgba(0,0,0,0.6)]">
     <div class="max-w-5xl mx-auto px-4 space-y-2.5">
       <!-- Instant Search Bar -->
@@ -383,9 +385,11 @@
       </button>
     </div>
   </main>
+  </div>
+  <!-- /sticky-scope wrapper -->
 
   <!-- ==================== 6. ONLINE PAYMENT & CONTACT FOOTER ==================== -->
-  <footer id="contact" class="mt-auto border-t border-gold/20 bg-espresso pt-12 pb-28 px-4">
+  <footer id="contact" class="mt-auto border-t border-gold/20 bg-espresso pt-12 pb-48 px-4">
     <div class="max-w-5xl mx-auto">
 
       <!-- Online Payment Methods Section (Etisalat Cash / e& money) -->
