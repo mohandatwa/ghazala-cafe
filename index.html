@@ -335,60 +335,23 @@
   <footer id="contact" class="mt-auto border-t border-gold/20 bg-espresso pt-12 pb-28 px-4">
     <div class="max-w-5xl mx-auto">
 
-      <!-- Online Payment Methods Section (InstaPay & Vodafone Cash) -->
+      <!-- Online Payment Methods Section (Etisalat Cash / e& money) -->
       <div id="payment" class="scroll-mt-24 luxury-card rounded-3xl p-5 sm:p-7 mb-10 border-gold/30">
         <div class="text-center mb-6">
           <span class="inline-block px-3 py-1 rounded-full text-[11px] font-bold bg-gold/15 border border-gold/30 text-gold-light mb-2" data-i18n="payBadge">دفع سريع وآمن من على ترابيزتك</span>
           <h2 class="text-xl sm:text-2xl font-extrabold text-ivory" data-i18n="payHeading">طرق الدفع المتاحة</h2>
-          <p class="text-xs sm:text-sm text-ivory-muted mt-1" data-i18n="paySub">تقدر تحاسب كاش أو تحوّل أونلاين مباشرة عبر إنستاباي أو فودافون كاش</p>
+          <p class="text-xs sm:text-sm text-ivory-muted mt-1" data-i18n="paySub">تقدر تحاسب كاش أو تحوّل أونلاين مباشرة عبر محفظة اتصالات كاش (e& money)</p>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-2xl mx-auto">
-          <!-- InstaPay Card -->
-          <div class="rounded-2xl bg-obsidian/90 border border-purple-500/30 p-4 text-center flex flex-col justify-between gap-3">
+        <div class="max-w-sm mx-auto">
+          <!-- Etisalat Cash (e& money) Wallet Card -->
+          <div class="rounded-2xl bg-obsidian/90 border border-gold/25 p-4 text-center flex flex-col justify-between gap-3">
             <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-purple-500/15 text-purple-300 border border-purple-500/35 mb-2">InstaPay</span>
-              <h3 class="text-sm font-bold text-ivory" data-i18n="instapayLabel">إنستاباي</h3>
+              <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-gold/15 text-gold-light border border-gold/35 mb-2">e&amp; money</span>
+              <h3 class="text-sm font-bold text-ivory" data-i18n="walletLabel">محفظة اتصالات كاش (e& money)</h3>
               <p class="text-base font-extrabold text-gold-light tracking-wider mt-1 font-mono" dir="ltr">01010547571</p>
             </div>
             <div class="flex flex-col gap-2">
-              <a
-                href="https://ipn.eg/S/mohandashraf00/instapay/8GLxnn"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full py-2.5 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:brightness-110 transition-all"
-                data-i18n="payDirectBtn"
-              >
-                🔗 الدفع المباشر
-              </a>
-              <button
-                type="button"
-                onclick="copyPaymentNumber(this)"
-                class="w-full py-2 px-3 rounded-xl text-xs font-bold border border-gold/30 bg-gold/10 text-gold-light hover:bg-gold hover:text-obsidian transition-colors cursor-pointer"
-                data-i18n="copyNumBtn"
-              >
-                📋 نسخ الرقم
-              </button>
-            </div>
-          </div>
-
-          <!-- Vodafone Cash Card -->
-          <div class="rounded-2xl bg-obsidian/90 border border-red-500/30 p-4 text-center flex flex-col justify-between gap-3">
-            <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-red-500/15 text-red-300 border border-red-500/35 mb-2">Vodafone Cash</span>
-              <h3 class="text-sm font-bold text-ivory" data-i18n="vodafoneLabel">فودافون كاش</h3>
-              <p class="text-base font-extrabold text-gold-light tracking-wider mt-1 font-mono" dir="ltr">01010547571</p>
-            </div>
-            <div class="flex flex-col gap-2">
-              <a
-                href="http://vf.eg/vfcash?id=mt&qrId=Ez5i0z"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="w-full py-2.5 px-3 rounded-xl text-xs font-extrabold text-white bg-gradient-to-r from-red-600 to-rose-600 hover:brightness-110 transition-all"
-                data-i18n="payDirectBtn"
-              >
-                🔗 الدفع المباشر
-              </a>
               <button
                 type="button"
                 onclick="copyPaymentNumber(this)"
@@ -650,24 +613,7 @@
                   📋 01010547571
                 </button>
               </div>
-              <div class="grid grid-cols-2 gap-2">
-                <a
-                  href="https://ipn.eg/S/mohandashraf00/instapay/8GLxnn"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="py-2 px-2 rounded-xl text-[11px] font-extrabold text-center text-white bg-gradient-to-r from-purple-600 to-indigo-600 hover:brightness-110 transition-all"
-                >
-                  InstaPay إنستاباي
-                </a>
-                <a
-                  href="http://vf.eg/vfcash?id=mt&qrId=Ez5i0z"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  class="py-2 px-2 rounded-xl text-[11px] font-extrabold text-center text-white bg-gradient-to-r from-red-600 to-rose-600 hover:brightness-110 transition-all"
-                >
-                  Vodafone Cash
-                </a>
-              </div>
+              <p class="text-[11px] text-ivory-muted leading-relaxed" data-i18n="walletLabel">محفظة اتصالات كاش (e& money)</p>
             </div>
           </div>
         </div>
@@ -716,9 +662,7 @@
      */
     const CAFE_CONFIG = {
       whatsappNumber: '201133169694',
-      paymentNumber: '01010547571',
-      instapayUrl: 'https://ipn.eg/S/mohandashraf00/instapay/8GLxnn',
-      vodafoneUrl: 'http://vf.eg/vfcash?id=mt&qrId=Ez5i0z'
+      paymentNumber: '01010547571'
     };
 
     /**
@@ -886,7 +830,6 @@
         items: [
           { id: 'mt-1', ar: 'باشون فروت مارتيني', en: 'Passion Fruit Martini', price: 70 },
           { id: 'mt-2', ar: 'اسبرسو مارتيني', en: 'Espresso Martini', price: 70 },
-          { id: 'mt-3', ar: 'فرنش مارتيني', en: 'French Martini', price: 70 },
         ]
       },
       {
@@ -957,10 +900,8 @@
         emptyBtn: 'عرض القائمة بالكامل',
         payBadge: 'دفع سريع وآمن من على ترابيزتك',
         payHeading: 'طرق الدفع المتاحة',
-        paySub: 'تقدر تحاسب كاش أو تحوّل أونلاين مباشرة عبر إنستاباي أو فودافون كاش',
-        instapayLabel: 'إنستاباي',
-        vodafoneLabel: 'فودافون كاش',
-        payDirectBtn: '🔗 الدفع المباشر',
+        paySub: 'تقدر تحاسب كاش أو تحوّل أونلاين مباشرة عبر محفظة اتصالات كاش (e& money)',
+        walletLabel: 'محفظة اتصالات كاش (e& money)',
         copyNumBtn: '📋 نسخ الرقم',
         footerHeading: 'تواصل معنا',
         addressLabel: 'العنوان',
@@ -1018,10 +959,8 @@
         emptyBtn: 'Show Full Menu',
         payBadge: 'Fast & Secure Table Payment',
         payHeading: 'Payment Methods',
-        paySub: 'Pay in cash or transfer instantly via InstaPay or Vodafone Cash',
-        instapayLabel: 'InstaPay',
-        vodafoneLabel: 'Vodafone Cash',
-        payDirectBtn: '🔗 Pay Directly',
+        paySub: 'Pay in cash or transfer instantly via the Etisalat Cash (e& money) wallet',
+        walletLabel: 'Etisalat Cash (e& money)',
         copyNumBtn: '📋 Copy Number',
         footerHeading: 'Contact Us',
         addressLabel: 'Address',
