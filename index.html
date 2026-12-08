@@ -112,6 +112,36 @@
     .drawer-panel {
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
+    /* =========================================================================
+       e& MONEY WALLET BRAND BLOCK
+       Red #E60000 with #B30000 depth, kept on the page's dark rounded surfaces
+       ========================================================================= */
+    .em-card {
+      border-color: rgba(230, 0, 0, 0.55) !important;
+      background: linear-gradient(155deg, #220c0c 0%, #0e0707 100%) !important;
+      box-shadow: 0 16px 40px -24px rgba(230, 0, 0, 1), inset 0 1px 0 rgba(255, 120, 120, 0.14);
+    }
+
+    .em-chip {
+      background-image: linear-gradient(135deg, #e60000 0%, #b30000 100%);
+      box-shadow: 0 4px 14px -9px rgba(230, 0, 0, 1);
+    }
+
+    .em-cart {
+      border-color: rgba(230, 0, 0, 0.35);
+    }
+
+    .em-btn {
+      background-color: #e60000;
+      border-color: #b30000;
+      color: #ffffff;
+    }
+
+    .em-btn:hover,
+    .em-btn:active {
+      background-color: #b30000;
+      color: #ffffff;
+    }
   </style>
 </head>
 <body class="luxury-bg min-h-screen flex flex-col selection:bg-gold/30 selection:text-gold-light">
@@ -345,17 +375,17 @@
 
         <div class="max-w-sm mx-auto">
           <!-- Etisalat Cash (e& money) Wallet Card -->
-          <div class="rounded-2xl bg-obsidian/90 border border-gold/25 p-4 text-center flex flex-col justify-between gap-3">
+          <div class="em-card rounded-2xl border p-4 text-center flex flex-col justify-between gap-3">
             <div>
-              <span class="inline-block px-2.5 py-0.5 rounded-md text-[11px] font-extrabold bg-gold/15 text-gold-light border border-gold/35 mb-2">e&amp; money</span>
+              <span class="em-chip inline-block px-3 py-1 rounded-lg text-[13px] font-extrabold text-white tracking-tight mb-2" dir="ltr">e&amp; money</span>
               <h3 class="text-sm font-bold text-ivory" data-i18n="walletLabel">محفظة اتصالات كاش (e& money)</h3>
-              <p class="text-base font-extrabold text-gold-light tracking-wider mt-1 font-mono" dir="ltr">01010547571</p>
+              <p class="text-base font-extrabold text-white tracking-wider mt-1 font-mono" dir="ltr">01010547571</p>
             </div>
             <div class="flex flex-col gap-2">
               <button
                 type="button"
                 onclick="copyPaymentNumber(this)"
-                class="w-full py-2 px-3 rounded-xl text-xs font-bold border border-gold/30 bg-gold/10 text-gold-light hover:bg-gold hover:text-obsidian transition-colors cursor-pointer"
+                class="em-btn w-full py-2 px-3 rounded-xl text-xs font-bold border transition-colors cursor-pointer"
                 data-i18n="copyNumBtn"
               >
                 📋 نسخ الرقم
@@ -602,18 +632,21 @@
             </div>
 
             <!-- Quick Online Payment inside Cart -->
-            <div class="rounded-2xl bg-obsidian/80 border border-gold/20 p-3.5 space-y-2.5">
+            <div class="em-cart rounded-2xl bg-obsidian/80 border p-3.5 space-y-2.5">
               <div class="flex items-center justify-between gap-2">
                 <span class="text-xs font-bold text-gold-light" data-i18n="cartPayLabel">💳 حابب تدفع أونلاين؟</span>
                 <button
                   type="button"
                   onclick="copyPaymentNumber(this)"
-                  class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-gold/10 border border-gold/30 text-gold-light hover:bg-gold hover:text-obsidian transition-colors cursor-pointer"
+                  class="em-btn text-[11px] font-bold px-2.5 py-1 rounded-lg border transition-colors cursor-pointer"
                 >
                   📋 01010547571
                 </button>
               </div>
-              <p class="text-[11px] text-ivory-muted leading-relaxed" data-i18n="walletLabel">محفظة اتصالات كاش (e& money)</p>
+              <p class="flex items-center gap-2 text-[11px] text-ivory-muted leading-relaxed">
+                <span class="em-chip inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold text-white" dir="ltr">e&amp; money</span>
+                <span data-i18n="walletLabel">محفظة اتصالات كاش (e& money)</span>
+              </p>
             </div>
           </div>
         </div>
