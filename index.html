@@ -233,9 +233,18 @@
       </p>
 
       <!-- Tagline -->
-      <p class="text-sm sm:text-base text-ivory-muted max-w-md leading-relaxed mb-6" data-i18n="heroTagline">
+      <p class="text-sm sm:text-base text-ivory-muted max-w-md leading-relaxed mb-4" data-i18n="heroTagline">
         تجربة قهوة فاخرة... في كل فنجان
       </p>
+
+      <!-- Opening Hours -->
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-espresso border border-gold/25 text-xs font-semibold text-gold-light mb-6">
+        <svg class="w-3.5 h-3.5 text-gold shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9"/>
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 7.5V12l3.2 2"/>
+        </svg>
+        <span data-i18n="heroHours">مفتوح ٢٤ ساعة</span>
+      </div>
 
       <!-- Quick Action Buttons -->
       <div class="flex flex-wrap items-center justify-center gap-2.5 w-full sm:w-auto">
@@ -412,8 +421,11 @@
               </svg>
             </div>
             <h3 class="text-sm font-bold text-gold-light mb-1.5" data-i18n="addressLabel">العنوان</h3>
-            <p class="text-sm text-ivory-muted leading-relaxed mb-3" data-i18n="addressValue">
+            <p class="text-sm text-ivory-muted leading-relaxed mb-2" data-i18n="addressValue">
               كورنيش النيل، شارع العشرين القبلي، حدائق حلوان
+            </p>
+            <p class="text-xs leading-relaxed mb-3">
+              <span class="text-ivory-muted" data-i18n="hoursLabel">ساعات العمل</span><span class="text-ivory-muted">: </span><span class="font-bold text-gold-light" data-i18n="hoursValue">مفتوح ٢٤ ساعة</span>
             </p>
           </div>
           <a
@@ -919,6 +931,7 @@
         heroBadge: 'كورنيش النيل • حدائق حلوان',
         heroTitleAr: 'غزالة كافيه',
         heroTagline: 'تجربة قهوة فاخرة... في كل فنجان',
+        heroHours: 'مفتوح ٢٤ ساعة',
         btnExplore: 'تصفح المنيو',
         btnPayment: '💳 الدفع أونلاين',
         featuredTitle: 'الأكثر طلباً — ترشيحات غزالة',
@@ -941,6 +954,8 @@
         footerHeading: 'تواصل معنا',
         addressLabel: 'العنوان',
         addressValue: 'كورنيش النيل، شارع العشرين القبلي، حدائق حلوان',
+        hoursLabel: 'ساعات العمل',
+        hoursValue: 'مفتوح ٢٤ ساعة',
         btnMaps: '📍 فتح الموقع على الخريطة',
         phoneLabel: 'رقم الهاتف',
         btnCall: 'اتصال',
@@ -977,6 +992,7 @@
         heroBadge: 'Nile Corniche • Hadayek Helwan',
         heroTitleAr: 'Ghazala Cafe',
         heroTagline: 'A Luxury Coffee Experience in Every Cup',
+        heroHours: 'Open 24/7',
         btnExplore: 'Explore Menu',
         btnPayment: '💳 Pay Online',
         featuredTitle: 'Best Sellers — Ghazala Picks',
@@ -999,6 +1015,8 @@
         footerHeading: 'Contact Us',
         addressLabel: 'Address',
         addressValue: 'Nile Corniche, El Eshreen El Qebly St, Hadayek Helwan',
+        hoursLabel: 'Opening Hours',
+        hoursValue: 'Open 24/7',
         btnMaps: '📍 Open in Google Maps',
         phoneLabel: 'Phone',
         btnCall: 'Call',
