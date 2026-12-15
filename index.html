@@ -1737,9 +1737,15 @@
       }
 
       const urls = buildOrderUrls();
+      const isMobileDevice = /Android|iPhone|iPad|iPod|Windows Phone|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || '');
 
-      // Try the app deep link first so the emoji arrive intact; if WhatsApp does not take over,
-      // fall back to the wa.me link, whose text carries no characters WhatsApp can mangle.
+      // On a phone, hand the order to the WhatsApp app: that link carries the emoji intact.
+      // WhatsApp's web click-to-chat (wa.me) replaces every emoji in the text with "?", so the web
+      // link — used on desktop and as the fallback — carries the emoji-free twin of the message.
+      if (!isMobileDevice) {
+        window.location.href = urls.webUrl;
+        return;
+      }
       let appTookOver = false;
       const markTakenOver = () => { appTookOver = true; };
       document.addEventListener('visibilitychange', markTakenOver, { once: true });
