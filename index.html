@@ -173,6 +173,22 @@
     .v10-table-num.is-active{background:#d4af37;border-color:#d4af37;color:#050505;box-shadow:0 0 0 3px rgba(212,175,55,.16)}
     .v10-table-grid.is-error .v10-table-num{border-color:#f87171}
   </style>
+  <style>
+    /* v12: the cart drawer always fits the *visible* viewport, and its last section
+       (table picker + hint) can always be scrolled clear of the sticky footer. */
+    #cartDrawerModal{overscroll-behavior:contain}
+    #cartPanel{max-height:88vh;max-height:88dvh}
+    #cartScrollBody{min-height:0;flex:1 1 0%;-webkit-overflow-scrolling:touch;
+      overscroll-behavior:contain;touch-action:pan-y;
+      padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px));
+      scroll-padding-bottom:calc(1.25rem + env(safe-area-inset-bottom,0px))}
+    #cartBottomSpacer{display:block;height:.5rem;flex:0 0 auto}
+    #cartScrollBody input,#cartScrollBody textarea{touch-action:pan-y}
+    #cartFooterSection{flex:0 0 auto;padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
+    @media (max-height:600px){
+      #cartPanel{max-height:94vh;max-height:94dvh}
+    }
+  </style>
 </head>
 <body class="luxury-bg min-h-screen flex flex-col selection:bg-gold/30 selection:text-gold-light">
 
@@ -629,7 +645,7 @@
         </div>
 
         <!-- Drawer Scrollable Body -->
-        <div class="flex-1 overflow-y-auto px-5 py-4 space-y-4">
+        <div id="cartScrollBody" class="cart-scroll-body flex-1 overflow-y-auto px-5 py-4 space-y-4">
           <!-- Cart Items List -->
           <div id="cartItemsList" class="space-y-2.5">
             <!-- Populated via JS -->
@@ -711,6 +727,9 @@
               </p>
             </div>
           </div>
+
+          <!-- v12: keeps the last cart section (table picker + hint) clear of the sticky footer -->
+          <div id="cartBottomSpacer" class="cart-bottom-spacer" aria-hidden="true"></div>
         </div>
 
         <!-- Drawer Sticky Footer Summary -->
@@ -1581,6 +1600,8 @@
       syncCartUi();
       modal.classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      const scrollBody = document.getElementById('cartScrollBody');
+      if (scrollBody) scrollBody.scrollTop = 0;
 
       requestAnimationFrame(() => {
         backdrop.classList.remove('opacity-0');
