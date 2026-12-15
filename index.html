@@ -185,6 +185,16 @@
     #cartBottomSpacer{display:block;height:.5rem;flex:0 0 auto}
     #cartScrollBody input,#cartScrollBody textarea{touch-action:pan-y}
     #cartFooterSection{flex:0 0 auto;padding-bottom:calc(1rem + env(safe-area-inset-bottom,0px))}
+    /* v13: order reference panel — the number the cashier and waiter use.
+       Plain CSS (not utility classes) so the offline standalone copy styles it the same. */
+    #orderRefPanel{display:block;border-radius:1rem;background:rgba(212,175,55,.10);
+      border:1px solid rgba(212,175,55,.45);padding:.55rem .7rem;text-align:center}
+    #orderRefPanel.hidden{display:none}
+    #orderRefPanel .ref-label{display:block;font-size:11px;font-weight:700;color:#f0dfa8}
+    #orderRefValue{display:block;font-size:21px;font-weight:900;line-height:1.25;letter-spacing:.05em;
+      color:#f7ecc0;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
+    #orderRefPanel .ref-hint{display:block;margin-top:2px;font-size:10px;font-weight:700;
+      color:#c9bda4;line-height:1.5}
     @media (max-height:600px){
       #cartPanel{max-height:94vh;max-height:94dvh}
     }
@@ -734,6 +744,12 @@
 
         <!-- Drawer Sticky Footer Summary -->
         <div id="cartFooterSection" class="hidden px-5 py-4 border-t border-gold/20 bg-surface space-y-3">
+          <!-- v13: order reference, shown once the customer presses send -->
+          <div id="orderRefPanel" class="hidden">
+            <span class="ref-label" data-i18n="refPanelLabel">طلبك رقم</span>
+            <span id="orderRefValue" dir="ltr">—</span>
+            <span class="ref-hint" data-i18n="refPanelHint">ابعت الرسالة على واتساب عشان يوصل للكافيه</span>
+          </div>
           <div class="flex items-center justify-between">
             <span class="text-sm font-bold text-ivory-muted" data-i18n="totalLabel">الإجمالي المطلوب:</span>
             <span class="text-xl font-black text-gold-light">
@@ -1049,6 +1065,9 @@
         tableRequiredToast: 'اختار رقم الترابيزة الأول',
         itemNotePlaceholder: 'ملاحظات على الصنف (اختياري)',
         msgItemsWord: 'إجمالي الكميات',
+        msgOrderRef: 'رقم الطلب',
+        refPanelLabel: 'طلبك رقم',
+        refPanelHint: 'ابعت الرسالة على واتساب عشان يوصل للكافيه',
         cartPayLabel: '💳 حابب تدفع أونلاين؟',
         totalLabel: 'الإجمالي المطلوب:',
         sendWaOrderBtn: 'إرسال الطلب عبر واتساب',
@@ -1114,6 +1133,9 @@
         tableRequiredToast: 'Please select your table number first',
         itemNotePlaceholder: 'Item note (optional)',
         msgItemsWord: 'Total items',
+        msgOrderRef: 'Order ref',
+        refPanelLabel: 'Order ref',
+        refPanelHint: 'Send the WhatsApp message so the cafe receives your order',
         cartPayLabel: '💳 Prefer online payment?',
         totalLabel: 'Grand Total:',
         sendWaOrderBtn: 'Send Order via WhatsApp',
@@ -1567,6 +1589,7 @@
       }
 
       // Confirmed: wipe cart cleanly
+      resetOrderRef();
       Object.keys(itemNotes).forEach(id => { delete itemNotes[id]; });
       Object.keys(cart).forEach(id => {
         delete cart[id];
@@ -1645,6 +1668,8 @@
 
     function chooseTable(num) {
       selectedTable = String(num || '');
+      // v13: picking a different table starts a new order, so its reference goes with it
+      if (currentOrderRef && currentOrderRefTable !== selectedTable) resetOrderRef();
       syncTableUi();
     }
 
@@ -1658,6 +1683,52 @@
         chooseTable(btn.getAttribute('data-table'));
       });
       syncTableUi();
+    }
+
+    /**
+     * =========================================================================
+     * ORDER REFERENCE (v13) — table number + order time, e.g. "7-1835"
+     * Generated when the customer presses send and kept for that order until the
+     * cart is cleared or another table is picked, so the cashier and the waiter
+     * can tell two orders on the same table apart.
+     * =========================================================================
+     */
+    let currentOrderRef = '';
+    let currentOrderRefTable = '';
+
+    function makeOrderRef(tableNum) {
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      return tableNum + '-' + hh + mm;
+    }
+
+    function ensureOrderRef(tableNum) {
+      if (!currentOrderRef || currentOrderRefTable !== tableNum) {
+        currentOrderRef = makeOrderRef(tableNum);
+        currentOrderRefTable = tableNum;
+      }
+      renderOrderRefPanel();
+      return currentOrderRef;
+    }
+
+    function resetOrderRef() {
+      currentOrderRef = '';
+      currentOrderRefTable = '';
+      renderOrderRefPanel();
+    }
+
+    function renderOrderRefPanel() {
+      const panel = document.getElementById('orderRefPanel');
+      const val = document.getElementById('orderRefValue');
+      if (!panel || !val) return;
+      if (!currentOrderRef) {
+        val.textContent = '';
+        panel.classList.add('hidden');
+        return;
+      }
+      val.textContent = currentOrderRef;
+      panel.classList.remove('hidden');
     }
 
     /**
@@ -1676,6 +1747,7 @@
       const lines = [];
       lines.push((withEmoji ? '☕ ' : '') + '*' + (ar ? 'طلب جديد — غزالة كافيه' : 'New Order — Ghazala Cafe') + '*');
       lines.push((withEmoji ? '🍽️ ' : '') + '*' + (ar ? 'رقم الترابيزة:' : 'Table:') + '* ' + tableNum);
+      if (currentOrderRef) lines.push((withEmoji ? '🔖 ' : '') + '*' + t.msgOrderRef + ':* ' + currentOrderRef);
       lines.push((withEmoji ? '🧾 ' : '') + '*' + t.msgItemsWord + ':* ' + totalQty);
       lines.push(sep);
       Object.keys(cart).filter(id => cart[id] > 0 && ITEMS_MAP[id]).forEach((id, index) => {
@@ -1732,6 +1804,8 @@
         return;
       }
 
+      // v13: lock the order reference before the message is built
+      ensureOrderRef(tableNum);
       const urls = buildOrderUrls();
       const isMobileDevice = /Android|iPhone|iPad|iPod|Windows Phone|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || '');
 
@@ -1787,6 +1861,7 @@
       renderCategoryTabs();
       renderMenu();
       syncCartUi();
+      renderOrderRefPanel();
     }
 
     function toggleLanguage() {
