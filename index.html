@@ -650,28 +650,40 @@
               </div>
             </div>
 
-            <!-- Table Number & Optional Notes -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label for="orderTableInput" class="block text-[11px] font-bold text-ivory-muted mb-1" data-i18n="tableLabel">رقم الترابيزة (اختياري)</label>
-                <input
+            <!-- Table Number (REQUIRED) -->
+            <div class="rounded-2xl bg-surface border border-gold/20 p-3.5">
+              <label for="orderTableInput" class="block text-[11px] font-bold text-gold-light mb-1" data-i18n="tableLabel">رقم الترابيزة *</label>
+              <div class="relative">
+                <select
                   id="orderTableInput"
-                  type="text"
-                  maxlength="12"
-                  placeholder="مثال: 4"
-                  class="w-full px-3 py-2 rounded-xl bg-obsidian border border-gold/25 text-xs text-ivory placeholder:text-ivory-muted/50 focus:outline-none focus:border-gold"
-                />
+                  class="w-full px-3 py-2 pe-8 rounded-xl bg-obsidian border border-gold/25 text-xs text-ivory focus:outline-none focus:border-gold cursor-pointer appearance-none transition-colors"
+                >
+                  <option value="" data-i18n="tableSelectPrompt">اختار رقم الترابيزة</option>
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                    <option value="6">6</option>
+                    <option value="7">7</option>
+                    <option value="8">8</option>
+                    <option value="9">9</option>
+                    <option value="10">10</option>
+                    <option value="11">11</option>
+                    <option value="12">12</option>
+                    <option value="13">13</option>
+                    <option value="14">14</option>
+                    <option value="15">15</option>
+                    <option value="16">16</option>
+                    <option value="17">17</option>
+                    <option value="18">18</option>
+                    <option value="19">19</option>
+                    <option value="20">20</option>
+                </select>
+                <span class="pointer-events-none absolute inset-y-0 end-2.5 flex items-center text-gold/70 text-[10px]">&#9660;</span>
               </div>
-              <div>
-                <label for="orderNotesInput" class="block text-[11px] font-bold text-ivory-muted mb-1" data-i18n="notesLabel">ملاحظات (سكر / ثلج)</label>
-                <input
-                  id="orderNotesInput"
-                  type="text"
-                  maxlength="80"
-                  placeholder="مثال: سكر خفيف"
-                  class="w-full px-3 py-2 rounded-xl bg-obsidian border border-gold/25 text-xs text-ivory placeholder:text-ivory-muted/50 focus:outline-none focus:border-gold"
-                />
-              </div>
+              <span class="mt-1.5 block text-[10px] font-bold text-ivory-muted" data-i18n="tableHint">مطلوب لإتمام الطلب على واتساب</span>
+              <span id="tableErrorNote" class="hidden mt-1 block text-[10px] font-bold text-red-400" data-i18n="tableRequiredToast">اختار رقم الترابيزة الأول</span>
             </div>
 
             <!-- Quick Online Payment inside Cart -->
@@ -1005,10 +1017,12 @@
         splitTitle: '👥 قسّم الحساب بين الصحاب',
         splitSub: 'اختار عددكم لمعرفة نصيب كل فرد',
         perPersonLabel: 'نصيب كل فرد بالتقريب:',
-        tableLabel: 'رقم الترابيزة (اختياري)',
-        tablePlaceholder: 'مثال: 4',
-        notesLabel: 'ملاحظات (سكر / ثلج)',
-        notesPlaceholder: 'مثال: سكر خفيف',
+        tableLabel: 'رقم الترابيزة *',
+        tableSelectPrompt: 'اختار رقم الترابيزة',
+        tableHint: 'مطلوب لإتمام الطلب على واتساب',
+        tableRequiredToast: 'اختار رقم الترابيزة الأول',
+        itemNotePlaceholder: 'ملاحظات على الصنف (اختياري)',
+        msgItemsWord: 'إجمالي الكميات',
         cartPayLabel: '💳 حابب تدفع أونلاين؟',
         totalLabel: 'الإجمالي المطلوب:',
         sendWaOrderBtn: 'إرسال الطلب عبر واتساب',
@@ -1068,10 +1082,12 @@
         splitTitle: '👥 Split Bill with Friends',
         splitSub: 'Select group size to see cost per person',
         perPersonLabel: 'Estimated per person:',
-        tableLabel: 'Table Number (Optional)',
-        tablePlaceholder: 'e.g. 4',
-        notesLabel: 'Notes (Sugar / Ice)',
-        notesPlaceholder: 'e.g. Less sugar',
+        tableLabel: 'Table Number *',
+        tableSelectPrompt: 'Select your table number',
+        tableHint: 'Required to complete the order on WhatsApp',
+        tableRequiredToast: 'Please select your table number first',
+        itemNotePlaceholder: 'Item note (optional)',
+        msgItemsWord: 'Total items',
         cartPayLabel: '💳 Prefer online payment?',
         totalLabel: 'Grand Total:',
         sendWaOrderBtn: 'Send Order via WhatsApp',
@@ -1088,6 +1104,7 @@
     let activeCategory = 'all';
     let searchQuery = '';
     const cart = {}; // { [itemId]: quantity }
+    const itemNotes = {}; // { [itemId]: note text }
     let splitCount = 1;
     let clearCartConfirming = false;
     let clearCartTimer = null;
@@ -1352,6 +1369,7 @@
 
       if (nextQty === 0) {
         delete cart[itemId];
+        delete itemNotes[itemId];
       } else {
         cart[itemId] = nextQty;
       }
@@ -1435,21 +1453,53 @@
         const subtotal = item.price * qty;
 
         return `
-          <div class="rounded-2xl bg-surface border border-gold/20 p-3 flex items-center justify-between gap-2.5">
-            <div class="min-w-0 flex-1">
-              <h4 class="text-xs sm:text-sm font-bold text-ivory truncate">${name}</h4>
-              <p class="text-[11px] text-ivory-muted">${item.price} ${t.currency} × ${qty} = <strong class="text-gold-light">${subtotal} ${t.currency}</strong></p>
+          <div class="rounded-2xl bg-surface border border-gold/20 p-3 space-y-2">
+            <div class="flex items-center justify-between gap-2.5">
+              <div class="min-w-0 flex-1">
+                <h4 class="text-xs sm:text-sm font-bold text-ivory truncate">${name}</h4>
+                <p class="text-[11px] text-ivory-muted">${item.price} ${t.currency} × ${qty} = <strong class="text-gold-light">${subtotal} ${t.currency}</strong></p>
+              </div>
+              <div class="flex items-center gap-1.5 bg-obsidian border border-gold/30 rounded-xl p-0.5 shrink-0">
+                <button type="button" onclick="updateCartQty('${id}', -1)" class="w-7 h-7 rounded-lg bg-surface text-gold-light hover:bg-gold hover:text-obsidian font-black text-sm flex items-center justify-center cursor-pointer">−</button>
+                <span class="min-w-[20px] text-center text-xs font-extrabold text-ivory">${qty}</span>
+                <button type="button" onclick="updateCartQty('${id}', 1)" class="w-7 h-7 rounded-lg bg-gold text-obsidian font-black text-sm flex items-center justify-center cursor-pointer">+</button>
+              </div>
             </div>
-            <div class="flex items-center gap-1.5 bg-obsidian border border-gold/30 rounded-xl p-0.5 shrink-0">
-              <button type="button" onclick="updateCartQty('${id}', -1)" class="w-7 h-7 rounded-lg bg-surface text-gold-light hover:bg-gold hover:text-obsidian font-black text-sm flex items-center justify-center cursor-pointer">−</button>
-              <span class="min-w-[20px] text-center text-xs font-extrabold text-ivory">${qty}</span>
-              <button type="button" onclick="updateCartQty('${id}', 1)" class="w-7 h-7 rounded-lg bg-gold text-obsidian font-black text-sm flex items-center justify-center cursor-pointer">+</button>
-            </div>
+            <input
+              type="text"
+              maxlength="60"
+              value="${escapeAttr(itemNotes[id] || '')}"
+              oninput="onItemNoteInput('${id}', this.value)"
+              placeholder="${escapeAttr(t.itemNotePlaceholder)}"
+              aria-label="${escapeAttr(t.itemNotePlaceholder)}"
+              class="w-full px-2.5 py-1.5 rounded-lg bg-obsidian border border-gold/20 text-[11px] text-ivory placeholder:text-ivory-muted/50 focus:outline-none focus:border-gold"
+            />
           </div>
         `;
       }).join('');
 
       updateSplitBillDisplay(totalPrice);
+    }
+
+    /**
+     * Per-item note typing — stored in state, no re-render (keeps focus/caret)
+     */
+    function onItemNoteInput(itemId, value) {
+      const clean = String(value || '').replace(/\s+/g, ' ').trimStart();
+      if (clean.trim() === '') {
+        delete itemNotes[itemId];
+      } else {
+        itemNotes[itemId] = clean.slice(0, 60);
+      }
+    }
+
+    function escapeAttr(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
     }
 
     function changeSplitCount(delta) {
@@ -1491,6 +1541,7 @@
       }
 
       // Confirmed: wipe cart cleanly
+      Object.keys(itemNotes).forEach(id => { delete itemNotes[id]; });
       Object.keys(cart).forEach(id => {
         delete cart[id];
         document.querySelectorAll(`[data-action-slot="${id}"]`).forEach(slot => {
@@ -1556,34 +1607,56 @@
       const { totalQty, totalPrice } = getCartStats();
       if (totalQty === 0) return;
 
-      const tableNum = document.getElementById('orderTableInput').value.trim();
-      const notes = document.getElementById('orderNotesInput').value.trim();
+      const t = TRANSLATIONS[currentLang];
+      const tableSel = document.getElementById('orderTableInput');
+      const tableNum = (tableSel.value || '').trim();
+      const errNote = document.getElementById('tableErrorNote');
+
+      // Table number is mandatory — no order leaves without it
+      if (!tableNum) {
+        showToast(t.tableRequiredToast, '🪑');
+        if (errNote) errNote.classList.remove('hidden');
+        tableSel.classList.add('border-red-500');
+        try { tableSel.focus(); tableSel.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (e) {}
+        setTimeout(() => {
+          tableSel.classList.remove('border-red-500');
+          if (errNote) errNote.classList.add('hidden');
+        }, 2600);
+        return;
+      }
+
       const lines = [];
+      const sep = '━━━━━━━━━━━━━━';
+      const itemIds = Object.keys(cart).filter(id => cart[id] > 0 && ITEMS_MAP[id]);
 
       if (currentLang === 'ar') {
         lines.push('☕ *طلب جديد — غزالة كافيه*');
-        if (tableNum) lines.push(`🪑 *رقم الترابيزة:* ${tableNum}`);
-        lines.push('------------------------');
-        Object.keys(cart).forEach(id => {
+        lines.push(`🪑 *رقم الترابيزة:* ${tableNum}`);
+        lines.push(`🧾 *${t.msgItemsWord}:* ${totalQty}`);
+        lines.push(sep);
+        itemIds.forEach((id, index) => {
           const item = ITEMS_MAP[id];
           const qty = cart[id];
-          lines.push(`• ${item.ar} × ${qty} (${item.price * qty} ج.م)`);
+          lines.push(`${index + 1}. *${item.ar}* × ${qty} — ${item.price * qty} ج.م`);
+          const note = (itemNotes[id] || '').trim();
+          if (note) lines.push(`    ↳ ملاحظات: ${note}`);
         });
-        lines.push('------------------------');
+        lines.push(sep);
         lines.push(`💰 *الإجمالي:* ${totalPrice} ج.م`);
-        if (notes) lines.push(`📝 *ملاحظات:* ${notes}`);
       } else {
         lines.push('☕ *New Order — Ghazala Cafe*');
-        if (tableNum) lines.push(`🪑 *Table:* ${tableNum}`);
-        lines.push('------------------------');
-        Object.keys(cart).forEach(id => {
+        lines.push(`🪑 *Table:* ${tableNum}`);
+        lines.push(`🧾 *${t.msgItemsWord}:* ${totalQty}`);
+        lines.push(sep);
+        itemIds.forEach((id, index) => {
           const item = ITEMS_MAP[id];
           const qty = cart[id];
-          lines.push(`• ${item.en} × ${qty} (${item.price * qty} EGP)`);
+          lines.push(`${index + 1}. *${item.en}* × ${qty} — ${item.price * qty} EGP`);
+          const note = (itemNotes[id] || '').trim();
+          if (note) lines.push(`    ↳ Note: ${note}`);
         });
-        lines.push('------------------------');
+        lines.push(sep);
         lines.push(`💰 *Total:* ${totalPrice} EGP`);
-        if (notes) lines.push(`📝 *Notes:* ${notes}`);
       }
 
       const url = `https://wa.me/${CAFE_CONFIG.whatsappNumber}?text=${encodeURIComponent(lines.join('\n'))}`;
@@ -1617,8 +1690,6 @@
       });
 
       searchInputEl.placeholder = t.searchPlaceholder;
-      document.getElementById('orderTableInput').placeholder = t.tablePlaceholder;
-      document.getElementById('orderNotesInput').placeholder = t.notesPlaceholder;
       document.getElementById('langToggleLabel').textContent = t.toggleLabel;
 
       renderCategoryTabs();
@@ -1668,3 +1739,5 @@
   </script>
 </body>
 </html>
+
+
