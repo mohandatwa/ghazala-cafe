@@ -161,22 +161,17 @@
     }
   </style>
   <style>
-    /* v10: table number grid — self-contained CSS, no extra Tailwind utilities needed */
-    .v10-table-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.375rem}
-    .v10-table-num{height:2.5rem;display:flex;align-items:center;justify-content:center;border-radius:.7rem;
-      background:#050505;border:1px solid rgba(212,175,55,.22);color:#f8f3eb;font-weight:800;font-size:.85rem;
-      line-height:1;cursor:pointer;transition:background .15s,border-color .15s,color .15s,transform .1s;
+    /* v11: table picker — 20 small circular chips, two rows of ten */
+    .v10-table-grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:5px;justify-items:center}
+    .v10-table-num{width:100%;max-width:34px;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;
+      padding:0;border-radius:50%;background:#0a0a0a;border:1px solid rgba(212,175,55,.25);color:#f8f3eb;
+      font-weight:800;font-size:11px;line-height:1;cursor:pointer;font-variant-numeric:tabular-nums;
+      transition:background .15s,border-color .15s,color .15s,transform .1s,box-shadow .15s;
       -webkit-tap-highlight-color:transparent;font-family:inherit}
-    .v10-table-num:active{transform:scale(.94)}
-    .v10-table-num.is-active{background:#d4af37;border-color:#d4af37;color:#050505}
+    .v10-table-num:hover{border-color:rgba(212,175,55,.65);background:#161616}
+    .v10-table-num:active{transform:scale(.9)}
+    .v10-table-num.is-active{background:#d4af37;border-color:#d4af37;color:#050505;box-shadow:0 0 0 3px rgba(212,175,55,.16)}
     .v10-table-grid.is-error .v10-table-num{border-color:#f87171}
-    .v10-table-custom-row{display:flex;align-items:center;gap:.5rem;margin-top:.55rem}
-    .v10-table-custom{width:4.6rem;padding:.45rem .5rem;border-radius:.7rem;background:#050505;
-      border:1px solid rgba(212,175,55,.22);color:#f8f3eb;font-size:.85rem;font-weight:800;text-align:center;
-      font-family:inherit}
-    .v10-table-custom:focus{outline:none;border-color:#d4af37}
-    .v10-table-custom.is-error{border-color:#f87171}
-    .v10-table-custom-label{font-size:10px;font-weight:700;color:#b8ab99}
   </style>
 </head>
 <body class="luxury-bg min-h-screen flex flex-col selection:bg-gold/30 selection:text-gold-light">
@@ -694,10 +689,6 @@
                   <button type="button" class="v10-table-num" data-table="19">19</button>
                   <button type="button" class="v10-table-num" data-table="20">20</button>
               </div>
-              <div class="v10-table-custom-row">
-                <input id="orderTableCustom" class="v10-table-custom" type="text" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="table number" />
-                <span class="v10-table-custom-label" data-i18n="tableCustomHint">مش لاقي رقمك؟ اكتبه هنا</span>
-              </div>
               <span class="mt-1.5 block text-[10px] font-bold text-ivory-muted" data-i18n="tableHint">مطلوب لإتمام الطلب على واتساب</span>
               <span id="tableErrorNote" class="hidden mt-1 block text-[10px] font-bold text-red-400" data-i18n="tableRequiredToast">اختار رقم الترابيزة الأول</span>
             </div>
@@ -1036,7 +1027,6 @@
         tableLabel: 'رقم الترابيزة *',
         tableSelectPrompt: 'اختار رقم الترابيزة',
         tableHint: 'مطلوب لإتمام الطلب على واتساب',
-        tableCustomHint: 'مش لاقي رقمك؟ اكتبه هنا',
         tableRequiredToast: 'اختار رقم الترابيزة الأول',
         itemNotePlaceholder: 'ملاحظات على الصنف (اختياري)',
         msgItemsWord: 'إجمالي الكميات',
@@ -1102,7 +1092,6 @@
         tableLabel: 'Table Number *',
         tableSelectPrompt: 'Select your table number',
         tableHint: 'Required to complete the order on WhatsApp',
-        tableCustomHint: 'Different number? Type it here',
         tableRequiredToast: 'Please select your table number first',
         itemNotePlaceholder: 'Item note (optional)',
         msgItemsWord: 'Total items',
@@ -1635,8 +1624,6 @@
 
     function chooseTable(num) {
       selectedTable = String(num || '');
-      const custom = document.getElementById('orderTableCustom');
-      if (custom) custom.value = '';
       syncTableUi();
     }
 
@@ -1649,15 +1636,6 @@
         if (!btn) return;
         chooseTable(btn.getAttribute('data-table'));
       });
-      const custom = document.getElementById('orderTableCustom');
-      if (custom) {
-        custom.addEventListener('input', () => {
-          const digits = (custom.value || '').replace(/[^0-9]/g, '').slice(0, 3);
-          if (digits !== custom.value) custom.value = digits;
-          selectedTable = digits;
-          syncTableUi();
-        });
-      }
       syncTableUi();
     }
 
@@ -1721,16 +1699,13 @@
         showToast(t.tableRequiredToast, '🪑');
         if (errNote) errNote.classList.remove('hidden');
         const gridEl = document.getElementById('tableGrid');
-        const customEl = document.getElementById('orderTableCustom');
         if (gridEl) gridEl.classList.add('is-error');
-        if (customEl) customEl.classList.add('is-error');
         try {
           const scrollTarget = gridEl || tableSel;
           scrollTarget.scrollIntoView({ block: 'center', behavior: 'smooth' });
         } catch (e) {}
         setTimeout(() => {
           if (gridEl) gridEl.classList.remove('is-error');
-          if (customEl) customEl.classList.remove('is-error');
           if (errNote) errNote.classList.add('hidden');
         }, 2600);
         return;
