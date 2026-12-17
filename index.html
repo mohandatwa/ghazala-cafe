@@ -195,6 +195,27 @@
       color:#f7ecc0;direction:ltr;unicode-bidi:isolate;font-variant-numeric:tabular-nums}
     #orderRefPanel .ref-hint{display:block;margin-top:2px;font-size:10px;font-weight:700;
       color:#c9bda4;line-height:1.5}
+    /* v15: which cart lines are new and waiting to be sent, and which already went out */
+    .v15-badges{display:flex;flex-wrap:wrap;gap:.3rem;margin-top:.35rem}
+    .v15-badge{display:inline-block;padding:.1rem .42rem;border-radius:.4rem;font-size:10px;
+      font-weight:800;line-height:1.5;border:1px solid transparent}
+    .v15-badge-new{background:rgba(16,185,129,.16);color:#6ee7b7;border-color:rgba(16,185,129,.42)}
+    .v15-badge-sent{background:rgba(212,175,55,.10);color:#c9bda4;border-color:rgba(212,175,55,.28)}
+    /* v15: saved-cart prompt — the customer answers "continue or clear" instead of a banner */
+    #cartRestoreModal{position:fixed;inset:0;z-index:70;display:flex;align-items:center;
+      justify-content:center;padding:1.25rem;background:rgba(0,0,0,.74)}
+    #cartRestoreModal.hidden{display:none}
+    #cartRestoreCard{width:100%;max-width:21rem;border-radius:1.25rem;background:#15120f;
+      border:1px solid rgba(212,175,55,.45);padding:1.15rem 1.1rem;text-align:center;
+      box-shadow:0 24px 60px rgba(0,0,0,.85)}
+    #cartRestoreCard .v15-restore-icon{font-size:26px;line-height:1;margin-bottom:.5rem}
+    #cartRestoreTitle{margin:0 0 .35rem;font-size:15px;font-weight:800;color:#f4d37e}
+    #cartRestoreDesc{margin:0 0 .9rem;font-size:12px;font-weight:600;color:#b8ab99;line-height:1.65}
+    #cartRestoreCard .v15-restore-actions{display:flex;flex-direction:column;gap:.5rem}
+    #cartRestoreCard button{width:100%;padding:.7rem .9rem;border-radius:.85rem;font-size:13px;
+      font-weight:800;cursor:pointer}
+    #cartRestoreKeep{background:linear-gradient(90deg,#059669,#10b981);color:#fff;border:0}
+    #cartRestoreClear{background:transparent;color:#c9bda4;border:1px solid rgba(212,175,55,.35)}
     @media (max-height:600px){
       #cartPanel{max-height:94vh;max-height:94dvh}
     }
@@ -780,6 +801,19 @@
     </div>
   </div>
 
+  <!-- ==================== v15: SAVED CART — CONTINUE OR CLEAR ==================== -->
+  <div id="cartRestoreModal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="cartRestoreTitle">
+    <div id="cartRestoreCard">
+      <div class="v15-restore-icon">🛒</div>
+      <p id="cartRestoreTitle">عندك طلب محفوظ</p>
+      <p id="cartRestoreDesc">لسه محفوظ من آخر مرة. تحب نكمل عليه ولا نمسحه ونبدأ من جديد؟</p>
+      <div class="v15-restore-actions">
+        <button type="button" id="cartRestoreKeep" onclick="restoreSavedCart()">كمّل الطلب</button>
+        <button type="button" id="cartRestoreClear" onclick="discardSavedCart()">امسح وابدأ من جديد</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== 10. TOAST NOTIFICATION (NO ALERT/CONFIRM) ==================== -->
   <div
     id="toastBox"
@@ -1043,10 +1077,10 @@
         tableHint: 'مطلوب لإتمام الطلب على واتساب',
         tableRequiredToast: 'اختار رقم الترابيزة الأول',
         itemNotePlaceholder: 'ملاحظات على الصنف (اختياري)',
-        msgItemsWord: 'إجمالي الكميات',
+        msgItemsWord: 'عدد الأصناف',
         msgOrderRef: 'رقم الطلب',
-        refPanelLabel: 'طلبك رقم',
-        refPanelHint: 'ابعت الرسالة على واتساب عشان يوصل للكافيه',
+        refPanelLabel: 'رقم آخر طلب',
+        refPanelHint: 'اضغط إرسال عشان الكافيه يستلم — وكل إضافة ليها رقم جديد',
         cartPayLabel: '💳 حابب تدفع أونلاين؟',
         totalLabel: 'الإجمالي المطلوب:',
         sendWaOrderBtn: 'إرسال الطلب عبر واتساب',
@@ -1054,6 +1088,19 @@
         addedToast: 'تمت الإضافة للسلة',
         clearedToast: 'تم مسح السلة بالكامل',
         itemsCountWord: 'أصناف',
+        sendAdditionBtn: 'إرسال الإضافة عبر واتساب',
+        nothingNewToast: 'مفيش حاجة جديدة تتبعت — كل اللي في السلة اتبعت',
+        badgeNew: 'جديد',
+        badgeSent: 'متبعت',
+        msgNewOrder: 'طلب جديد',
+        msgAdditional: 'طلب إضافي',
+        msgTableShort: 'ترابيزة',
+        msgTotalNew: 'الإجمالي',
+        msgTotalAdd: 'إجمالي الإضافة',
+        restoreTitle: 'عندك طلب محفوظ',
+        restoreDesc: 'لسه محفوظ من آخر مرة. تحب نكمل عليه ولا نمسحه ونبدأ من جديد؟',
+        restoreKeep: 'كمّل الطلب',
+        restoreClear: 'امسح وابدأ من جديد',
         toggleLabel: 'EN'
       },
       en: {
@@ -1107,10 +1154,10 @@
         tableHint: 'Required to complete the order on WhatsApp',
         tableRequiredToast: 'Please select your table number first',
         itemNotePlaceholder: 'Item note (optional)',
-        msgItemsWord: 'Total items',
+        msgItemsWord: 'Items',
         msgOrderRef: 'Order ref',
-        refPanelLabel: 'Order ref',
-        refPanelHint: 'Send the WhatsApp message so the cafe receives your order',
+        refPanelLabel: 'Last order ref',
+        refPanelHint: 'Press send so the cafe gets it — every addition gets its own new ref',
         cartPayLabel: '💳 Prefer online payment?',
         totalLabel: 'Grand Total:',
         sendWaOrderBtn: 'Send Order via WhatsApp',
@@ -1118,6 +1165,19 @@
         addedToast: 'Added to your order',
         clearedToast: 'Order cleared',
         itemsCountWord: 'items',
+        sendAdditionBtn: 'Send Addition via WhatsApp',
+        nothingNewToast: 'Nothing new to send — everything in the cart has been sent',
+        badgeNew: 'new',
+        badgeSent: 'sent',
+        msgNewOrder: 'New order',
+        msgAdditional: 'Additional order',
+        msgTableShort: 'Table',
+        msgTotalNew: 'Total',
+        msgTotalAdd: 'Addition total',
+        restoreTitle: 'You have a saved order',
+        restoreDesc: 'Saved from your last visit. Continue with it, or clear it and start fresh?',
+        restoreKeep: 'Continue with it',
+        restoreClear: 'Clear and start over',
         toggleLabel: 'عربي'
       }
     };
@@ -1128,6 +1188,9 @@
     let searchQuery = '';
     const cart = {}; // { [itemId]: quantity }
     const itemNotes = {}; // { [itemId]: note text }
+    // v15: how much of each item has already been sent in this visit, so a second send
+    // carries only what was added since. Keyed by item id, exactly like the cart.
+    const sentQty = {}; // { [itemId]: quantity already sent }
     let splitCount = 1;
     let clearCartConfirming = false;
     let clearCartTimer = null;
@@ -1391,6 +1454,146 @@
      * CART ENGINE (FAST SURGICAL DOM UPDATES FOR 0MS MOBILE TAP RESPONSE)
      * =========================================================================
      */
+    /**
+     * =========================================================================
+     * v15: SAVED CART (30 minutes) + WHAT WAS ALREADY SENT
+     * The cart and the item notes are kept in the browser for 30 minutes, so a page
+     * that dies while WhatsApp opens does not lose the order. The table number and
+     * the order reference are never saved. Storage that is blocked or private just
+     * fails silently: the menu keeps working without saving.
+     * =========================================================================
+     */
+    const CART_STORE_KEY = 'ghazala_cart_v15';
+    const CART_STORE_TTL = 30 * 60 * 1000;
+    let pendingSavedCart = null;
+    let lastSentClock = null;
+
+    function saveCartState() {
+      try {
+        localStorage.setItem(CART_STORE_KEY, JSON.stringify({
+          v: 1,
+          ts: Date.now(),
+          cart: cart,
+          notes: itemNotes,
+          sent: sentQty
+        }));
+      } catch (e) { /* storage blocked or private mode: carry on without saving */ }
+    }
+
+    function clearCartState() {
+      try { localStorage.removeItem(CART_STORE_KEY); } catch (e) {}
+    }
+
+    function readCartState() {
+      try {
+        const raw = localStorage.getItem(CART_STORE_KEY);
+        if (!raw) return null;
+        const data = JSON.parse(raw);
+        if (!data || typeof data.ts !== 'number' || !data.cart) return null;
+        if (Date.now() - data.ts > CART_STORE_TTL) {
+          clearCartState();
+          return null;
+        }
+        const savedCart = {};
+        Object.keys(data.cart).forEach(id => {
+          const qty = Math.floor(Number(data.cart[id]));
+          if (ITEMS_MAP[id] && qty > 0) savedCart[id] = Math.min(qty, 99);
+        });
+        if (!Object.keys(savedCart).length) return null;
+        const savedNotes = {};
+        Object.keys(data.notes || {}).forEach(id => {
+          if (savedCart[id] && typeof data.notes[id] === 'string') {
+            savedNotes[id] = String(data.notes[id]).slice(0, 60);
+          }
+        });
+        const savedSent = {};
+        Object.keys(data.sent || {}).forEach(id => {
+          const qty = Math.floor(Number(data.sent[id]));
+          if (savedCart[id] && qty > 0) savedSent[id] = Math.min(qty, savedCart[id]);
+        });
+        return { cart: savedCart, notes: savedNotes, sent: savedSent };
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function applySavedCart(saved) {
+      Object.keys(cart).forEach(id => { delete cart[id]; });
+      Object.keys(itemNotes).forEach(id => { delete itemNotes[id]; });
+      Object.keys(sentQty).forEach(id => { delete sentQty[id]; });
+      Object.keys(saved.cart).forEach(id => { cart[id] = saved.cart[id]; });
+      Object.keys(saved.notes).forEach(id => { itemNotes[id] = saved.notes[id]; });
+      Object.keys(saved.sent).forEach(id => { sentQty[id] = saved.sent[id]; });
+    }
+
+    function renderRestorePromptText() {
+      const modal = document.getElementById('cartRestoreModal');
+      if (!modal || modal.classList.contains('hidden')) return;
+      const t = TRANSLATIONS[currentLang];
+      document.getElementById('cartRestoreTitle').textContent = t.restoreTitle;
+      document.getElementById('cartRestoreDesc').textContent = t.restoreDesc;
+      document.getElementById('cartRestoreKeep').textContent = t.restoreKeep;
+      document.getElementById('cartRestoreClear').textContent = t.restoreClear;
+    }
+
+    function closeRestorePrompt() {
+      const modal = document.getElementById('cartRestoreModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function restoreSavedCart() {
+      const saved = pendingSavedCart;
+      pendingSavedCart = null;
+      closeRestorePrompt();
+      if (!saved) return;
+      applySavedCart(saved);
+      renderMenu();
+      syncCartUi();
+    }
+
+    function discardSavedCart() {
+      pendingSavedCart = null;
+      Object.keys(cart).forEach(id => { delete cart[id]; });
+      Object.keys(itemNotes).forEach(id => { delete itemNotes[id]; });
+      Object.keys(sentQty).forEach(id => { delete sentQty[id]; });
+      clearCartState();
+      closeRestorePrompt();
+      renderMenu();
+      syncCartUi();
+    }
+
+    function initSavedCart() {
+      const saved = readCartState();
+      if (!saved) return;
+      pendingSavedCart = saved;
+      const modal = document.getElementById('cartRestoreModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      renderRestorePromptText();
+    }
+
+    function getNewItems() {
+      const out = [];
+      Object.keys(cart).forEach(id => {
+        const qty = cart[id] || 0;
+        if (qty <= 0 || !ITEMS_MAP[id]) return;
+        const fresh = qty - (sentQty[id] || 0);
+        if (fresh > 0) {
+          out.push({
+            id: id,
+            qty: fresh,
+            price: ITEMS_MAP[id].price * fresh,
+            note: (itemNotes[id] || '').trim()
+          });
+        }
+      });
+      return out;
+    }
+
+    function hasSentAnything() {
+      return Object.keys(sentQty).some(id => (sentQty[id] || 0) > 0);
+    }
+
     function getCartStats() {
       let totalQty = 0;
       let totalPrice = 0;
@@ -1415,6 +1618,14 @@
         cart[itemId] = nextQty;
       }
 
+      // v15: a decrease or a cancellation is not sent to the cafe — the customer tells the
+      // waiter. Keep the "already sent" count in step so the next addition is measured
+      // from what is in the cart now, not from a line that has since been lowered.
+      if (sentQty[itemId]) {
+        if (nextQty === 0) delete sentQty[itemId];
+        else if (nextQty < sentQty[itemId]) sentQty[itemId] = nextQty;
+      }
+
       // Surgically update every matching card (Featured + Main Menu) without rebuilding whole DOM
       document.querySelectorAll(`[data-action-slot="${itemId}"]`).forEach(slot => {
         slot.innerHTML = buildItemActionHtml(itemId);
@@ -1430,6 +1641,7 @@
       }
 
       syncCartUi();
+      saveCartState();
     }
 
     function syncCartUi() {
@@ -1460,10 +1672,17 @@
       }
 
       renderCartDrawerContents(totalQty, totalPrice);
+
+      // v15: once something has gone out, the button sends only the addition
+      const sendLabelEl = document.querySelector('[data-i18n="sendWaOrderBtn"]');
+      if (sendLabelEl) {
+        sendLabelEl.textContent = hasSentAnything() ? t.sendAdditionBtn : t.sendWaOrderBtn;
+      }
     }
 
     function renderCartDrawerContents(totalQty, totalPrice) {
       const t = TRANSLATIONS[currentLang];
+      const anySent = hasSentAnything();
       const listEl = document.getElementById('cartItemsList');
       const emptyEl = document.getElementById('cartEmptyView');
       const extrasEl = document.getElementById('cartExtrasSection');
@@ -1493,12 +1712,24 @@
         const name = currentLang === 'ar' ? item.ar : item.en;
         const subtotal = item.price * qty;
 
+        // v15: after the first send, every line says whether it is new or already sent
+        const alreadySent = sentQty[id] || 0;
+        const fresh = qty - alreadySent;
+        let statusBadges = '';
+        if (anySent) {
+          const bits = [];
+          if (alreadySent > 0) bits.push(`<span class="v15-badge v15-badge-sent">${t.badgeSent} ${alreadySent}</span>`);
+          if (fresh > 0) bits.push(`<span class="v15-badge v15-badge-new">${t.badgeNew} ${fresh}</span>`);
+          if (bits.length) statusBadges = `<div class="v15-badges">${bits.join('')}</div>`;
+        }
+
         return `
           <div class="rounded-2xl bg-surface border border-gold/20 p-3 space-y-2">
             <div class="flex items-center justify-between gap-2.5">
               <div class="min-w-0 flex-1">
                 <h4 class="text-xs sm:text-sm font-bold text-ivory truncate">${name}</h4>
                 <p class="text-[11px] text-ivory-muted">${item.price} ${t.currency} × ${qty} = <strong class="text-gold-light">${subtotal} ${t.currency}</strong></p>
+                ${statusBadges}
               </div>
               <div class="flex items-center gap-1.5 bg-obsidian border border-gold/30 rounded-xl p-0.5 shrink-0">
                 <button type="button" onclick="updateCartQty('${id}', -1)" class="w-7 h-7 rounded-lg bg-surface text-gold-light hover:bg-gold hover:text-obsidian font-black text-sm flex items-center justify-center cursor-pointer">−</button>
@@ -1532,6 +1763,7 @@
       } else {
         itemNotes[itemId] = clean.slice(0, 60);
       }
+      saveCartState();
     }
 
     function escapeAttr(value) {
@@ -1583,6 +1815,9 @@
 
       // Confirmed: wipe cart cleanly
       resetOrderRef();
+      // v15: clearing also drops the saved copy and the "already sent" count
+      Object.keys(sentQty).forEach(id => { delete sentQty[id]; });
+      clearCartState();
       Object.keys(itemNotes).forEach(id => { delete itemNotes[id]; });
       Object.keys(cart).forEach(id => {
         delete cart[id];
@@ -1680,27 +1915,40 @@
 
     /**
      * =========================================================================
-     * ORDER REFERENCE (v13) — table number + order time, e.g. "7-1835"
-     * Generated when the customer presses send and kept for that order until the
-     * cart is cleared or another table is picked, so the cashier and the waiter
-     * can tell two orders on the same table apart.
+     * ORDER REFERENCE (v15) — one per send, e.g. "7-1835-42"
+     * Table number + the time of that send + two random digits. Every press of send
+     * is its own order, so the digits keep two orders from one table in the same
+     * minute apart. The panel shows the last one sent until the cart is cleared or
+     * another table is picked.
      * =========================================================================
      */
     let currentOrderRef = '';
     let currentOrderRefTable = '';
 
-    function makeOrderRef(tableNum) {
+    function currentClock() {
       const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      return tableNum + '-' + hh + mm;
+      return {
+        h: now.getHours(),
+        hh: String(now.getHours()).padStart(2, '0'),
+        mm: String(now.getMinutes()).padStart(2, '0'),
+        rnd: String(Math.floor(Math.random() * 100)).padStart(2, '0')
+      };
     }
 
-    function ensureOrderRef(tableNum) {
-      if (!currentOrderRef || currentOrderRefTable !== tableNum) {
-        currentOrderRef = makeOrderRef(tableNum);
-        currentOrderRefTable = tableNum;
-      }
+    function makeOrderRef(tableNum, clock) {
+      // table + time of this send + two random digits: "7-1835-42".
+      // The random pair keeps two orders from one table in the same minute apart.
+      return tableNum + '-' + clock.hh + clock.mm + '-' + clock.rnd;
+    }
+
+    /**
+     * v15: every send is its own order, so every send gets its own reference.
+     */
+    function issueOrderRef(tableNum) {
+      const clock = currentClock();
+      lastSentClock = clock;
+      currentOrderRef = makeOrderRef(tableNum, clock);
+      currentOrderRefTable = tableNum;
       renderOrderRefPanel();
       return currentOrderRef;
     }
@@ -1732,26 +1980,35 @@
     function buildOrderMessage(withEmoji) {
       const t = TRANSLATIONS[currentLang];
       const ar = currentLang === 'ar';
-      const { totalQty, totalPrice } = getCartStats();
       const hidden = document.getElementById('orderTableInput');
       const tableNum = ((hidden && hidden.value) || '').trim();
+      const items = getNewItems();
+      const isAdditional = hasSentAnything();
+      const clock = lastSentClock || currentClock();
       const sep = '——————————————';
       const cur = ar ? 'ج.م' : 'EGP';
+      const h12 = clock.h % 12 || 12;
+      const timeLabel = h12 + ':' + clock.mm + ' ' +
+        (ar ? (clock.h < 12 ? 'ص' : 'م') : (clock.h < 12 ? 'AM' : 'PM'));
+      const totalQty = items.reduce((sum, it) => sum + it.qty, 0);
+      const totalPrice = items.reduce((sum, it) => sum + it.price, 0);
       const lines = [];
-      lines.push((withEmoji ? '☕ ' : '') + '*' + (ar ? 'طلب جديد — غزالة كافيه' : 'New Order — Ghazala Cafe') + '*');
-      lines.push((withEmoji ? '🍽️ ' : '') + '*' + (ar ? 'رقم الترابيزة:' : 'Table:') + '* ' + tableNum);
+
+      // First line is what the staff read first (and what WhatsApp previews in the chat
+      // list): table, new order or an addition, and the time of this send.
+      lines.push((withEmoji ? (isAdditional ? '➕ ' : '🍽️ ') : '') + '*' +
+        t.msgTableShort + ' ' + tableNum + ' — ' +
+        (isAdditional ? t.msgAdditional : t.msgNewOrder) + ' — ' + timeLabel + '*');
       if (currentOrderRef) lines.push((withEmoji ? '🔖 ' : '') + '*' + t.msgOrderRef + ':* ' + currentOrderRef);
       lines.push((withEmoji ? '🧾 ' : '') + '*' + t.msgItemsWord + ':* ' + totalQty);
       lines.push(sep);
-      Object.keys(cart).filter(id => cart[id] > 0 && ITEMS_MAP[id]).forEach((id, index) => {
-        const item = ITEMS_MAP[id];
-        const qty = cart[id];
-        lines.push((index + 1) + '. *' + (ar ? item.ar : item.en) + '* × ' + qty + ' — ' + (item.price * qty) + ' ' + cur);
-        const note = (itemNotes[id] || '').trim();
-        if (note) lines.push('   • ' + (ar ? 'ملاحظات: ' : 'Note: ') + note);
+      items.forEach((it, index) => {
+        const item = ITEMS_MAP[it.id];
+        lines.push((index + 1) + '. *' + (ar ? item.ar : item.en) + '* × ' + it.qty + ' — ' + it.price + ' ' + cur);
+        if (it.note) lines.push('   • ' + (ar ? 'ملاحظات: ' : 'Note: ') + it.note);
       });
       lines.push(sep);
-      lines.push((withEmoji ? '💰 ' : '') + '*' + (ar ? 'الإجمالي:' : 'Total:') + '* ' + totalPrice + ' ' + cur);
+      lines.push((withEmoji ? '💰 ' : '') + '*' + (isAdditional ? t.msgTotalAdd : t.msgTotalNew) + ':* ' + totalPrice + ' ' + cur);
       return lines.join('\n');
     }
 
@@ -1772,13 +2029,19 @@
      * Format clean WhatsApp order invoice & open WhatsApp
      */
     function sendOrderToWhatsApp() {
-      const { totalQty, totalPrice } = getCartStats();
-      if (totalQty === 0) return;
-
       const t = TRANSLATIONS[currentLang];
       const tableSel = document.getElementById('orderTableInput');
       const tableNum = (tableSel.value || '').trim();
       const errNote = document.getElementById('tableErrorNote');
+
+      // v15: only the items added since the last send go out. Nothing new — say so
+      // instead of sending an empty order.
+      const newItems = getNewItems();
+      if (!newItems.length) {
+        const stats = getCartStats();
+        showToast(stats.totalQty === 0 ? t.cartEmptyTitle : t.nothingNewToast, '☕');
+        return;
+      }
 
       // Table number is mandatory — no order leaves without it
       if (!tableNum) {
@@ -1797,9 +2060,19 @@
         return;
       }
 
-      // v13: lock the order reference before the message is built
-      ensureOrderRef(tableNum);
+      // v15: this send is its own order — new reference, and the message carries only
+      // the items that are new since the last send
+      issueOrderRef(tableNum);
       const urls = buildOrderUrls();
+
+      // Mark what this message carried as sent before the page can navigate away, and
+      // keep the saved copy in step so coming back from WhatsApp does not resend them.
+      newItems.forEach(it => {
+        const sent = (sentQty[it.id] || 0) + it.qty;
+        sentQty[it.id] = Math.min(cart[it.id] || 0, sent);
+      });
+      saveCartState();
+      syncCartUi();
       const isMobileDevice = /Android|iPhone|iPad|iPod|Windows Phone|IEMobile|Opera Mini|Mobile/i.test(navigator.userAgent || '');
 
       // On a phone, hand the order to the WhatsApp app: that link carries the emoji intact.
@@ -1869,6 +2142,7 @@
       renderMenu();
       syncCartUi();
       renderOrderRefPanel();
+      renderRestorePromptText();
     }
 
     function toggleLanguage() {
@@ -1910,6 +2184,7 @@
 
     // Initial render
     applyLanguage();
+    initSavedCart();
   </script>
 </body>
 </html>
