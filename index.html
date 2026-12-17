@@ -199,6 +199,14 @@
       #cartPanel{max-height:94vh;max-height:94dvh}
     }
   </style>
+  <style>
+    /* v14: a menu section heading must land clear of the sticky header and the sticky
+       search/tab bar. This is the same offset #payment and #contact already use (190px on
+       mobile, 248px on desktop); the scroll-mt-40 utility was only 160px, so a heading
+       could end up under the bar. */
+    section.menu-section-opt{scroll-margin-top:190px}
+    @media (min-width:768px){section.menu-section-opt{scroll-margin-top:248px}}
+  </style>
 </head>
 <body class="luxury-bg min-h-screen flex flex-col selection:bg-gold/30 selection:text-gold-light">
 
@@ -797,7 +805,7 @@
 
     /**
      * =========================================================================
-     * MENU_DATA — قاعدة بيانات المنيو (84 صنف) + ترشيحات غزالة بالصور
+     * MENU_DATA — قاعدة بيانات المنيو (88 صنف في 10 أقسام)
      * =========================================================================
      */
     const MENU_DATA = [
@@ -822,12 +830,7 @@
           { id: 'hd-13', ar: 'إسبريسو دبل', en: 'Double Espresso', price: 45 },
           { id: 'hd-14', ar: 'كابتشينو', en: 'Cappuccino', price: 50 },
           { id: 'hd-15', ar: 'لاتيه', en: 'Caffè Latte', price: 45 },
-          {
-            id: 'hd-16', ar: 'سبانش لاتيه', en: 'Spanish Latte', price: 50,
-            featured: true,
-            badgeAr: 'الأكثر طلباً', badgeEn: 'Best Seller',
-            img: 'https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=400&q=75'
-          },
+          { id: 'hd-16', ar: 'سبانش لاتيه', en: 'Spanish Latte', price: 50 },
           { id: 'hd-17', ar: 'هوت شوكليت', en: 'Hot Chocolate', price: 50 },
           { id: 'hd-18', ar: 'هوت سيدر', en: 'Hot Cider', price: 50 },
           { id: 'hd-19', ar: 'موكا', en: 'Caffè Mocha', price: 50 },
@@ -866,30 +869,15 @@
           { id: 'cc-3', ar: 'آيس كوفي كراميل', en: 'Iced Caramel Coffee', price: 60 },
           { id: 'cc-4', ar: 'آيس كوفي بندق', en: 'Iced Hazelnut Coffee', price: 65 },
           { id: 'cc-5', ar: 'آيس لاتيه', en: 'Iced Latte', price: 60 },
-          {
-            id: 'cc-6', ar: 'آيس سبانش لاتيه', en: 'Iced Spanish Latte', price: 65,
-            featured: true,
-            badgeAr: 'منعش ومميز', badgeEn: 'Signature',
-            img: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=400&q=75'
-          },
+          { id: 'cc-6', ar: 'آيس سبانش لاتيه', en: 'Iced Spanish Latte', price: 65 },
           { id: 'cc-7', ar: 'آيس موكا', en: 'Iced Mocha', price: 70 },
-          {
-            id: 'cc-8', ar: 'آيس بستاشيو', en: 'Iced Pistachio', price: 70,
-            featured: true,
-            badgeAr: 'اختيار غزالة', badgeEn: 'Chef Pick',
-            img: 'https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=400&q=75'
-          },
+          { id: 'cc-8', ar: 'آيس بستاشيو', en: 'Iced Pistachio', price: 70 },
           { id: 'cc-9', ar: 'فرابيه فانيليا', en: 'Vanilla Frappé', price: 70 },
           { id: 'cc-10', ar: 'فرابيه كراميل', en: 'Caramel Frappé', price: 70 },
           { id: 'cc-11', ar: 'فرابيه شوكليت', en: 'Chocolate Frappé', price: 70 },
           { id: 'cc-12', ar: 'فرابيه موكا', en: 'Mocha Frappé', price: 70 },
           { id: 'cc-13', ar: 'فرابيه أوريو', en: 'Oreo Frappé', price: 70 },
-          {
-            id: 'cc-14', ar: 'فرابيه لوتس', en: 'Lotus Frappé', price: 70,
-            featured: true,
-            badgeAr: 'الأكثر مبيعاً', badgeEn: 'Top Rated',
-            img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=400&q=75'
-          },
+          { id: 'cc-14', ar: 'فرابيه لوتس', en: 'Lotus Frappé', price: 70 },
         ]
       },
       {
@@ -959,7 +947,7 @@
         titleEn: 'Martini',
         items: [
           { id: 'mt-1', ar: 'باشون فروت مارتيني', en: 'Passion Fruit Martini', price: 70 },
-          { id: 'mt-2', ar: 'اسبرسو مارتيني', en: 'Espresso Martini', price: 70 },
+          { id: 'mt-2', ar: 'إسبريسو مارتيني', en: 'Espresso Martini', price: 70 },
         ]
       },
       {
@@ -973,12 +961,7 @@
           { id: 'ms-3', ar: 'ميلك شيك شوكليت', en: 'Chocolate Milkshake', price: 70 },
           { id: 'ms-4', ar: 'ميلك شيك فراولة', en: 'Strawberry Milkshake', price: 70 },
           { id: 'ms-5', ar: 'ميلك شيك مانجو', en: 'Mango Milkshake', price: 70 },
-          {
-            id: 'ms-6', ar: 'ميلك شيك أوريو', en: 'Oreo Milkshake', price: 70,
-            featured: true,
-            badgeAr: 'مفضل الشباب', badgeEn: 'Fan Favorite',
-            img: 'https://images.unsplash.com/photo-1577805947697-89e18249d767?auto=format&fit=crop&w=400&q=75'
-          },
+          { id: 'ms-6', ar: 'ميلك شيك أوريو', en: 'Oreo Milkshake', price: 70 },
           { id: 'ms-7', ar: 'ميلك شيك لوتس', en: 'Lotus Milkshake', price: 80 },
           { id: 'ms-8', ar: 'ميلك شيك بستاشيو', en: 'Pistachio Milkshake', price: 80 },
         ]
@@ -1022,9 +1005,6 @@
         btnExplore: 'تصفح المنيو',
         btnPayment: '💳 الدفع أونلاين',
         btnLocation: 'الموقع على الخريطة',
-        featuredTitle: 'الأكثر طلباً — ترشيحات غزالة',
-        featuredSub: 'اختياراتنا المميزة لإضافة سريعة لطلبك',
-        swipeHint: 'اسحب للتصفح ←',
         cartHint: '💡 اضغط على زر + بجانب أي مشروب لإضافته لفاتورتك وحساب الإجمالي تلقائياً.',
         searchPlaceholder: 'ابحث عن مشروبك المفضل... (مثال: لاتيه، موهيتو، فرابيه)',
         allTab: 'الكل',
@@ -1060,7 +1040,6 @@
         splitSub: 'اختار عددكم لمعرفة نصيب كل فرد',
         perPersonLabel: 'نصيب كل فرد بالتقريب:',
         tableLabel: 'رقم الترابيزة *',
-        tableSelectPrompt: 'اختار رقم الترابيزة',
         tableHint: 'مطلوب لإتمام الطلب على واتساب',
         tableRequiredToast: 'اختار رقم الترابيزة الأول',
         itemNotePlaceholder: 'ملاحظات على الصنف (اختياري)',
@@ -1090,9 +1069,6 @@
         btnExplore: 'Explore Menu',
         btnPayment: '💳 Pay Online',
         btnLocation: 'Find Us on Maps',
-        featuredTitle: 'Best Sellers — Ghazala Picks',
-        featuredSub: 'Our signature favorites for quick ordering',
-        swipeHint: 'Swipe to explore →',
         cartHint: '💡 Tap + next to any drink to calculate your bill or order via WhatsApp.',
         searchPlaceholder: 'Search your favorite drink... (e.g. Latte, Mojito, Frappé)',
         allTab: 'All',
@@ -1128,7 +1104,6 @@
         splitSub: 'Select group size to see cost per person',
         perPersonLabel: 'Estimated per person:',
         tableLabel: 'Table Number *',
-        tableSelectPrompt: 'Select your table number',
         tableHint: 'Required to complete the order on WhatsApp',
         tableRequiredToast: 'Please select your table number first',
         itemNotePlaceholder: 'Item note (optional)',
@@ -1214,10 +1189,13 @@
       }
 
       if (btn) {
-        const originalText = btn.textContent;
-        btn.textContent = currentLang === 'ar' ? '✅ تم النسخ!' : '✅ Copied!';
+        const doneText = currentLang === 'ar' ? '✅ تم النسخ!' : '✅ Copied!';
+        // v14: keep the real label once (never the "copied" state), so a second quick tap
+        // cannot leave the button frozen on "copied"
+        if (btn.textContent.trim() !== doneText) btn.dataset.copyLabel = btn.textContent;
+        btn.textContent = doneText;
         setTimeout(() => {
-          btn.textContent = originalText;
+          btn.textContent = btn.dataset.copyLabel || doneText;
         }, 1800);
       }
       showToast(t.copiedToast, '📋');
@@ -1267,6 +1245,7 @@
       let html = `
         <button
           type="button"
+          data-tab="all"${allActive ? ' data-active="1"' : ''}
           onclick="selectCategory('all')"
           class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer border ${
             allActive
@@ -1286,6 +1265,7 @@
         html += `
           <button
             type="button"
+            data-tab="${cat.id}"${isActive ? ' data-active="1"' : ''}
             onclick="selectCategory('${cat.id}')"
             class="shrink-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-bold transition-colors cursor-pointer border ${
               isActive
@@ -1301,6 +1281,19 @@
       });
 
       categoryTabsEl.innerHTML = html;
+
+      // v14: the strip is rebuilt on every tap, which used to snap it back to the start.
+      // Bring the active tab back into view, but only when it is actually off-screen.
+      const activeTab = categoryTabsEl.querySelector('[data-active="1"]');
+      if (activeTab && categoryTabsEl.scrollWidth > categoryTabsEl.clientWidth) {
+        const tabRect = activeTab.getBoundingClientRect();
+        const stripRect = categoryTabsEl.getBoundingClientRect();
+        if (tabRect.left < stripRect.left - 1 || tabRect.right > stripRect.right + 1) {
+          try {
+            activeTab.scrollIntoView({ inline: 'center', block: 'nearest' });
+          } catch (e) {}
+        }
+      }
     }
 
     /**
@@ -1813,15 +1806,23 @@
       // WhatsApp's web click-to-chat (wa.me) replaces every emoji in the text with "?", so the web
       // link — used on desktop and as the fallback — carries the emoji-free twin of the message.
       if (!isMobileDevice) {
-        window.location.href = urls.webUrl;
+        // v14: open the WhatsApp web link in a new tab, so the menu page (and the cart) is not lost
+        window.open(urls.webUrl, '_blank', 'noopener,noreferrer');
         return;
       }
       let appTookOver = false;
       const markTakenOver = () => { appTookOver = true; };
+      const detachFallbackWatchers = () => {
+        document.removeEventListener('visibilitychange', markTakenOver);
+        window.removeEventListener('pagehide', markTakenOver);
+        window.removeEventListener('blur', markTakenOver);
+      };
       document.addEventListener('visibilitychange', markTakenOver, { once: true });
       window.addEventListener('pagehide', markTakenOver, { once: true });
       window.addEventListener('blur', markTakenOver, { once: true });
       setTimeout(() => {
+        // v14: the fallback decision is settled here — drop any watcher still attached
+        detachFallbackWatchers();
         if (!appTookOver && document.visibilityState === 'visible') {
           window.location.href = urls.webUrl;
         }
@@ -1854,6 +1855,12 @@
         const key = el.getAttribute('data-i18n');
         if (t[key]) el.textContent = t[key];
       });
+
+      // v14: textContent wipes the markup of the cart hint, so put the gold "+" back
+      const cartHintEl = document.querySelector('[data-i18n="cartHint"]');
+      if (cartHintEl && t.cartHint) {
+        cartHintEl.innerHTML = t.cartHint.replace('+', '<strong class="text-gold-light">+</strong>');
+      }
 
       searchInputEl.placeholder = t.searchPlaceholder;
       document.getElementById('langToggleLabel').textContent = t.toggleLabel;
